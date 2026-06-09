@@ -4,12 +4,11 @@ class Engram < Formula
   url "https://github.com/ymeiri/engram/releases/download/v0.2.0-beta.2/engram-0.2.0-beta.2-aarch64-apple-darwin.tar.gz"
   sha256 "40cf83e4bbe7735d87012e386b148f8b4ed4e130b69947a5de65d8134758b8be"
   license "Apache-2.0"
-  version "0.2.0-beta.2"
+  depends_on arch: :arm64
 
   def install
-    unless OS.mac? && Hardware::CPU.arm?
-      odie "engram #{version} Homebrew beta currently supports Apple Silicon macOS only"
-    end
+    odie "engram #{version} Homebrew beta currently supports macOS only" if OS.linux?
+    odie "engram #{version} Homebrew beta currently supports Apple Silicon only" unless Hardware::CPU.arm?
 
     bin.install "engram"
     prefix.install "README.md", "CHANGELOG.md", "LICENSE", "RELEASE_NOTES.md", "MANIFEST.json"
@@ -27,7 +26,7 @@ class Engram < Formula
   end
 
   test do
-    assert_match "engram #{version}", shell_output("#{bin}/engram --version")
-    system "#{bin}/engram", "harness", "status", "--harness", "codex", "--root", testpath
+    assert_match "engram #{version}", shell_output("#{bin/"engram"} --version")
+    system bin/"engram", "harness", "status", "--harness", "codex", "--root", testpath
   end
 end
