@@ -1,14 +1,40 @@
 class Engram < Formula
   desc "Personal Knowledge Augmentation System for AI coding agents"
   homepage "https://github.com/ymeiri/engram"
-  url "https://github.com/ymeiri/engram/releases/download/v0.2.0-beta.2/engram-0.2.0-beta.2-aarch64-apple-darwin.tar.gz"
-  sha256 "40cf83e4bbe7735d87012e386b148f8b4ed4e130b69947a5de65d8134758b8be"
   license "Apache-2.0"
-  depends_on arch: :arm64
+
+  on_macos do
+    on_arm do
+      url "https://github.com/ymeiri/engram/releases/download/v0.2.0/engram-0.2.0-aarch64-apple-darwin.tar.gz"
+      sha256 "f117eb326a9edfe308fbb17d3b9d6115650107ae27abf71d81e5e93d2d2b0cfb"
+    end
+    on_intel do
+      url "https://github.com/ymeiri/engram/releases/download/v0.2.0/engram-0.2.0-x86_64-apple-darwin.tar.gz"
+      sha256 "76180d8107620e190a2bda6e3a076ad32cf369f862f2b9ca13acaaf9da3633a9"
+    end
+  end
+
+  on_linux do
+    on_intel do
+      url "https://github.com/ymeiri/engram/releases/download/v0.2.0/engram-0.2.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "22a8f7f1d6db6db0c54713ed36ae049ade6dd8384c68fbee3b65485b7f00b5fe"
+    end
+    on_arm do
+      url "https://github.com/ymeiri/engram/releases/download/v0.2.0/engram-0.2.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "6fa0e073e6f00a13cf35d988900b1233b198bb1a0e5121af07530090ca9d3928"
+    end
+  end
 
   def install
-    odie "engram #{version} Homebrew beta currently supports macOS only" if OS.linux?
-    odie "engram #{version} Homebrew beta currently supports Apple Silicon only" unless Hardware::CPU.arm?
+    supported_arch = Hardware::CPU.arm? || Hardware::CPU.intel?
+
+    if OS.mac?
+      odie "engram #{version} Homebrew package supports Apple Silicon and Intel macOS only" unless supported_arch
+    elsif OS.linux?
+      odie "engram #{version} Homebrew package supports Linux x86_64 and ARM64 only" unless supported_arch
+    else
+      odie "engram #{version} Homebrew package supports macOS and Linux only"
+    end
 
     bin.install "engram"
     prefix.install "README.md", "CHANGELOG.md", "LICENSE", "RELEASE_NOTES.md", "MANIFEST.json"
