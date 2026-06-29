@@ -5,23 +5,23 @@ class Engram < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/ymeiri/engram/releases/download/v0.2.2/engram-0.2.2-aarch64-apple-darwin.tar.gz"
-      sha256 "770cc8c7cd33ee04a61c0e83c4ea7ec636bffce5858ffcc6dc0b5fc2d3ec9e08"
+      url "https://github.com/ymeiri/engram/releases/download/v0.2.3/engram-0.2.3-aarch64-apple-darwin.tar.gz"
+      sha256 "14c294564f6d9774e378b6ef820573941b01a78fea7a4ec782b3e8cdb918ce8d"
     end
     on_intel do
-      url "https://github.com/ymeiri/engram/releases/download/v0.2.2/engram-0.2.2-x86_64-apple-darwin.tar.gz"
-      sha256 "e49798ee3fa1d6e59b091649b052a578d0284676730fb421094c470111bc6278"
+      url "https://github.com/ymeiri/engram/releases/download/v0.2.3/engram-0.2.3-x86_64-apple-darwin.tar.gz"
+      sha256 "fead50c4987cd8872a1f808453a259cddc5838d109c10b7ec4578f8d83134c94"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/ymeiri/engram/releases/download/v0.2.2/engram-0.2.2-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "474551c2f538883720906fc9302f08de7c019252767c60cd88302e1f6bb95de1"
+      url "https://github.com/ymeiri/engram/releases/download/v0.2.3/engram-0.2.3-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "01acea193a9817f7c87f9f0a8cb0c1fcae5ca01cd60cab3b5796e336272e9b1a"
     end
     on_arm do
-      url "https://github.com/ymeiri/engram/releases/download/v0.2.2/engram-0.2.2-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "5b70735461ef0f7ae599b30497d3581a013626ae0f9095c4711552b3ab43cefa"
+      url "https://github.com/ymeiri/engram/releases/download/v0.2.3/engram-0.2.3-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "92ede347135f830376d60bc956aa84446d62e0c8bb04314128993a4a74ec7542"
     end
   end
 
